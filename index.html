@@ -78,6 +78,9 @@
   .cmp-row.smc .cmp-k{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1b2230;}
   .cmp-v{font-size:11px;font-weight:600;color:var(--body);line-height:1.5;letter-spacing:-0.01em;text-align:left;}
   .cmp-v b{font-weight:900;color:var(--navy);}
+  .cmp-li{display:block;position:relative;padding-left:8px;line-height:1.45;}
+  .cmp-li + .cmp-li{margin-top:1px;}
+  .cmp-li::before{content:"";position:absolute;left:0;top:0.6em;width:3px;height:3px;border-radius:50%;background:#a9b4c6;}
 
   /* ---------- 02 ---------- */
   .chips{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0;list-style:none;}
@@ -180,7 +183,11 @@
       <div class="cmp">
         <div class="cmp-row">
           <span class="cmp-k">타 업체</span>
-          <span class="cmp-v">기본료 20~50만 원 수준에 브랜드 사용 비용 별도, 총매출액의 10%까지 부담합니다.</span>
+          <span class="cmp-v">
+            <span class="cmp-li">기본료 20~40만 원 수준</span>
+            <span class="cmp-li">브랜드 사용 비용 별도</span>
+            <span class="cmp-li">총매출액의 10%</span>
+          </span>
         </div>
         <div class="cmp-row smc">
           <span class="cmp-k">SMC</span>
