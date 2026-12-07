@@ -101,11 +101,18 @@
     border-radius:999px;padding:2px 8px;letter-spacing:-0.01em;white-space:nowrap;line-height:1.65;}
 
   /* ---------- 03 ---------- */
-  .scope{display:flex;flex-wrap:wrap;gap:0 13px;margin:0;padding:0;list-style:none;}
-  .scope li{position:relative;padding-left:8px;font-size:11.5px;font-weight:600;color:var(--ink);letter-spacing:-0.015em;line-height:1.8;}
-  .scope li::before{content:"";position:absolute;left:0;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:var(--navy-3);}
-  .no-visit{margin:6px 0 0;padding:5px 8px;border-radius:6px;background:#f2f5fa;border-left:3px solid var(--navy-3);
-    font-size:11px;font-weight:700;color:var(--navy);letter-spacing:-0.015em;line-height:1.5;}
+  .scope{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0;padding:0;list-style:none;}
+  .scope li{display:flex;align-items:center;gap:6px;padding:7px 8px 7px 7px;border-radius:8px;
+    background:linear-gradient(158deg,#fbfcfe,#f1f5fb);border:1px solid #e2eaf4;
+    font-size:11.5px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;line-height:1.35;word-break:keep-all;}
+  .scope li.wide{grid-column:1 / -1;}
+  .scope .ck{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;
+    background:linear-gradient(155deg,var(--navy-3),var(--navy));box-shadow:0 1px 3px rgba(13,33,64,.18);}
+  .scope .ck svg{width:8.5px;height:8.5px;}
+  .no-visit{margin:7px 0 0;padding:7px 10px;border-radius:8px;
+    background:radial-gradient(340px 120px at 88% -30%,rgba(70,120,190,.42),rgba(70,120,190,0) 70%),linear-gradient(155deg,var(--navy-2),var(--navy));
+    border:1px solid rgba(201,164,84,.4);box-shadow:0 1px 4px rgba(13,33,64,.12);
+    font-size:11px;font-weight:800;color:#fff;letter-spacing:-0.015em;line-height:1.45;text-align:center;}
 
   /* ---------- 04 ---------- */
   .tbl{margin:0;padding:0;list-style:none;}
@@ -238,11 +245,11 @@
       </div>
 
       <ul class="scope">
-        <li>학생 상담 및 계약</li>
-        <li>퇴실 시 안내</li>
-        <li>매장 청소 인력 구인</li>
-        <li>학생 민원 상담 및 접수</li>
-        <li>시설 AS 홈페이지 접수까지</li>
+        <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.4 6.4 4.7 8.7 9.6 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>학생 상담 및 계약</li>
+        <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.4 6.4 4.7 8.7 9.6 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>퇴실 시 안내</li>
+        <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.4 6.4 4.7 8.7 9.6 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>매장 청소 인력 구인</li>
+        <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.4 6.4 4.7 8.7 9.6 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>학생 민원 상담 및 접수</li>
+        <li class="wide"><span class="ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.4 6.4 4.7 8.7 9.6 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>시설 AS 홈페이지 접수까지</li>
       </ul>
 
       <p class="no-visit">기본 위탁 관리는 따로 지점 방문 없이 원격으로 진행됩니다.</p>
