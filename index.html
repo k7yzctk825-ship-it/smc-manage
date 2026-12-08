@@ -132,6 +132,16 @@
     box-shadow:inset 0 1px 0 rgba(255,255,255,.95);}
   .fee-r b{font-size:15.5px;font-weight:900;color:var(--navy-0);letter-spacing:-0.032em;font-variant-numeric:tabular-nums;}
   .fee-r b.sm{font-size:13.5px;}
+  /* 방 개수 입력 네모 */
+  .room-wrap{display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap;}
+  .room-in{width:46px;height:26px;padding:0 4px;border-radius:6px;
+    border:1.5px solid var(--navy-2);background:#ffffff;color:var(--navy-0);
+    font-family:inherit;font-size:16px;font-weight:900;text-align:center;
+    font-variant-numeric:tabular-nums;outline:none;
+    box-shadow:inset 0 1px 2px rgba(15,29,56,.06);}
+  .room-in:focus{border-color:var(--gold-3);box-shadow:0 0 0 2px rgba(197,164,90,.28);}
+  .room-in::-webkit-outer-spin-button,.room-in::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  .room-in[type=number]{-moz-appearance:textfield;}
   /* 합계 금액 강조 박스 : 선불 + 월 총 금액 */
   .fee-total .fee-r .total-box{display:inline-flex;align-items:center;gap:5px;
     padding:2px 7px 2.5px;border-radius:7px;line-height:1.25;
@@ -285,10 +295,10 @@
         </div>
         <div class="fee fee-total">
           <span class="fee-l">
-            <span>예시 합계 (방 15개 기준)</span>
-            <em>위탁관리비 225,000원 + 기본 시스템 5,000원</em>
+            <span class="room-wrap">내 매장 방 개수 <input id="roomCount" class="room-in" type="number" inputmode="numeric" min="1" max="999" value="15" aria-label="방 개수 입력" />개</span>
+            <em id="calcBreak">위탁관리비 225,000원 + 기본 시스템 5,000원</em>
           </span>
-          <span class="fee-r"><span class="total-box"><em class="pre-pay">선불</em><b>월 총 230,000원</b></span></span>
+          <span class="fee-r"><span class="total-box"><em class="pre-pay">선불</em><b id="calcTotal">월 총 230,000원</b></span></span>
         </div>
       </div>
 
@@ -419,5 +429,28 @@
   </footer>
 </main>
 
+<script>
+(function(){
+  var inp = document.getElementById("roomCount");
+  var brk = document.getElementById("calcBreak");
+  var tot = document.getElementById("calcTotal");
+  if(!inp || !brk || !tot) return;
+  function update(){
+    var raw = (inp.value || "").replace(/[^0-9]/g, "");
+    var n = parseInt(raw, 10);
+    if(!n || n < 1){
+      brk.textContent = "방 개수를 입력해 주세요";
+      tot.textContent = "월 총 -";
+      return;
+    }
+    var mgmt = n * 15000;
+    var sum = mgmt + 5000;
+    brk.textContent = "위탁관리비 " + mgmt.toLocaleString("ko-KR") + "원 + 기본 시스템 5,000원";
+    tot.textContent = "월 총 " + sum.toLocaleString("ko-KR") + "원";
+  }
+  inp.addEventListener("input", update);
+  inp.addEventListener("change", update);
+})();
+</script>
 </body>
 </html>
