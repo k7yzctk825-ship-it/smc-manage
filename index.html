@@ -134,6 +134,9 @@
   .fee-r b.sm{font-size:13.5px;}
   /* 방 개수 입력 네모 */
   .room-wrap{display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap;}
+  .calc-hint{display:inline-block;margin-left:3px;padding:1px 5px;border-radius:4px;
+    background:#eef3fb;border:1px solid rgba(28,51,88,.22);color:var(--navy-2);
+    font-size:9.5px;font-weight:800;letter-spacing:-0.01em;line-height:1.4;}
   .room-in{width:46px;height:26px;padding:0 4px;border-radius:6px;
     border:1.5px solid var(--navy-2);background:#ffffff;color:var(--navy-0);
     font-family:inherit;font-size:16px;font-weight:900;text-align:center;
@@ -295,7 +298,7 @@
         </div>
         <div class="fee fee-total">
           <span class="fee-l">
-            <span class="room-wrap">내 매장 방 개수 <input id="roomCount" class="room-in" type="number" inputmode="numeric" min="1" max="999" value="15" aria-label="방 개수 입력" />개</span>
+            <span class="room-wrap">내 매장 방 개수 <input id="roomCount" class="room-in" type="number" inputmode="numeric" min="1" max="999" value="15" aria-label="방 개수 입력" />개 <em class="calc-hint">숫자 입력 시 자동계산</em></span>
             <em id="calcBreak">위탁관리비 225,000원 + 기본 시스템 5,000원</em>
           </span>
           <span class="fee-r"><span class="total-box"><em class="pre-pay">선불</em><b id="calcTotal">월 총 230,000원</b></span></span>
