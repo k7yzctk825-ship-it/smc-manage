@@ -455,7 +455,7 @@
   }
   function step(delta){
     var n = parseInt((inp.value || "").replace(/[^0-9]/g, ""), 10);
-    if(!n || n < 1) n = 1;
+    if(!n || n < 1) n = (delta > 0) ? 0 : 1;
     n = n + delta;
     if(n < 1) n = 1;
     if(n > 999) n = 999;
