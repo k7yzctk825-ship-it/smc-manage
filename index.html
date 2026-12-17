@@ -74,10 +74,19 @@
   .hero h1::after{content:"";display:block;width:32px;height:1.5px;margin-top:6px;border-radius:2px;
     background:linear-gradient(90deg,#d9bd80 0%,rgba(197,164,90,.55) 62%,rgba(197,164,90,0) 100%);}
   @media (min-width:520px){.hero{padding:19px 18px 20px;}.hero h1{font-size:20px;}}
-  .hero-sub{position:relative;z-index:1;margin:6px 0 0;font-size:11px;font-weight:600;line-height:1.5;
-    letter-spacing:-0.01em;word-break:keep-all;color:rgba(233,214,175,.9);}
+  .hero-sub{position:relative;z-index:1;margin:7px 0 0;font-size:11.5px;font-weight:600;line-height:1.42;
+    letter-spacing:-0.012em;word-break:keep-all;overflow-wrap:normal;color:rgba(233,214,175,.9);}
+  .hero-sub .hs{display:block;position:relative;padding-left:10px;}
+  .hero-sub .hs + .hs{margin-top:1px;}
+  .hero-sub .hs::before{content:"";position:absolute;left:1.5px;top:0.58em;width:3px;height:3px;border-radius:50%;
+    background:rgba(217,189,128,.72);}
   .hero-sub b{font-weight:800;color:#f0dfb6;}
-  @media (min-width:520px){.hero-sub{font-size:11.5px;}}
+  .hero-sub .hs-note{display:block;margin-top:2px;padding-left:10px;font-size:10.5px;font-weight:600;
+    line-height:1.4;color:rgba(217,189,128,.74);}
+  @media (min-width:520px){
+    .hero-sub{font-size:12px;}
+    .hero-sub .hs-note{font-size:11px;}
+  }
 
   /* ---------- card ---------- */
   main{padding:3px 0 5px;}
@@ -290,7 +299,11 @@
   <div class="wrap">
     <header class="hero">
       <h1>SMC 위탁 관리 안내문</h1>
-      <p class="hero-sub">공사 시작일로부터 <b>두 달 무료</b>, 초기 세팅비 30만 원 <b>전액 면제</b>로 초기 비용 부담을 낮춰드립니다.</p>
+      <p class="hero-sub">
+        <span class="hs">공사 시작일로부터 <b>두 달 무료</b></span>
+        <span class="hs">초기 세팅비 30만 원 <b>전액 면제</b></span>
+        <span class="hs-note">초기 비용 부담을 낮춰드립니다.</span>
+      </p>
     </header>
 
     <!-- 01 -->
