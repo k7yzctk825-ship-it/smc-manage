@@ -178,7 +178,7 @@
     .fee-total .fee-r .total-box .post-pay{font-size:8.5px;padding:0 4px;}
   }
 
-  /* 공사 완공 후 비용 발생 안내 */
+  /* 공사 기간(약 40~50일) 전액 무료 혜택 안내 */
   .promo{display:flex;align-items:center;gap:7px;margin-top:4px;padding:4px 9px;border-radius:9px;
     background:linear-gradient(155deg,#fdfbf3 0%,#f6f0df 100%);
     border:1px solid rgba(197,164,90,.44);
@@ -186,6 +186,12 @@
   .promo-ic{flex:0 0 auto;display:flex;color:var(--gold-3);}
   .promo-ic svg{width:12px;height:12px;}
   .promo-tx{min-width:0;display:flex;flex-direction:column;}
+  .promo-chip{align-self:flex-start;display:inline-flex;align-items:center;margin:0 0 2px;
+    padding:1px 6px 1.5px;border-radius:999px;
+    background:linear-gradient(158deg,#1e3560 0%,#12233f 55%,#0e1b33 100%);
+    border:1px solid rgba(197,164,90,.55);color:#f0dfb6;
+    font-size:8.5px;font-weight:800;letter-spacing:.09em;line-height:1.5;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(10,20,40,.12);}
   .promo-t{font-size:11.5px;font-weight:900;color:var(--navy-0);letter-spacing:-0.014em;line-height:1.36;word-break:keep-all;}
   .promo-t b{color:var(--gold-3);}
   .promo-s{font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:-0.008em;line-height:1.42;word-break:keep-all;}
@@ -302,9 +308,9 @@
     <header class="hero">
       <h1>SMC 위탁 관리 안내문</h1>
       <p class="hero-sub">
-        <span class="hs">공사 <b>완공 후</b>부터 위탁 관리비 <b>후불</b> 청구</span>
+        <span class="hs">공사 기간(약 40~50일) 위탁 관리 <b>전액 무료</b></span>
         <span class="hs">초기 세팅비 30만 원 <b>전액 면제</b></span>
-        <span class="hs-note">초기 비용 부담을 낮춰드립니다.</span>
+        <span class="hs-note">완공 후 후불 정산 · 오픈 전까지 비용 부담 없음</span>
       </p>
     </header>
 
@@ -343,8 +349,9 @@
       <div class="promo">
         <span class="promo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
         <span class="promo-tx">
-          <span class="promo-t">공사 <b>완공 후</b>부터 비용 발생</span>
-          <span class="promo-s">공사 기간에는 비용이 없으며, 완공 후 후불로 청구합니다.</span>
+          <span class="promo-chip">특별 혜택</span>
+          <span class="promo-t">공사 기간(약 40~50일) <b>전액 무료</b> 지원</span>
+          <span class="promo-s">오픈 준비 및 공사 기간 동안 비용 없이 무상 관리해 드리며, 완공 후부터 후불로 청구됩니다.</span>
         </span>
       </div>
 
